@@ -1,0 +1,49 @@
+server:
+  port: ${PORT:3001}
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: navalha-backend
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: non_null
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/navalha}
+    username: ${DATABASE_USER:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:5}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: America/Sao_Paulo
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+
+navalha:
+  jwt:
+    secret: ${JWT_SECRET:dev-access-secret-change-me-please-32bytes-min!!}
+    refresh-secret: ${JWT_REFRESH_SECRET:dev-refresh-secret-change-me-please-32bytes!!}
+    access-ttl-seconds: ${JWT_ACCESS_TTL:900}
+    refresh-ttl-seconds: ${JWT_REFRESH_TTL:604800}
+  cors:
+    origins: ${CORS_ORIGIN:http://localhost:3000}
+  auth:
+    provider: ${AUTH_PROVIDER:local}
+  supabase:
+    url: ${SUPABASE_URL:}
+    service-role-key: ${SUPABASE_SERVICE_ROLE_KEY:}
+    anon-key: ${SUPABASE_ANON_KEY:}
+  seed:
+    enabled: ${SEED_ENABLED:true}
+
+logging:
+  level:
+    com.navalha: INFO
