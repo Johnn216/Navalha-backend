@@ -58,9 +58,12 @@ public class AppointmentService {
             from = d.atStartOfDay(SP).toOffsetDateTime();
             to = from.plusDays(1);
         }
-        var result = appointments.search(tenantId, unitId,
-                blankToNull(barberId), blankToNull(status), from, to,
-                PageRequest.of(Math.max(page - 1, 0), limit));
+        var pageable = PageRequest.of(Math.max(page - 1, 0), limit);
+        var barber = blankToNull(barberId);
+        var statusFilter = blankToNull(status);
+        var result = from != null
+                ? appointments.searchWithDate(tenantId, unitId, barber, statusFilter, from, to, pageable)
+                : appointments.search(tenantId, unitId, barber, statusFilter, from, to, pageable);
         List<AppointmentDto> data = result.getContent().stream().map(this::toDto).toList();
         return PageResponse.of(data, page, limit, result.getTotalElements());
     }
