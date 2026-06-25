@@ -137,3 +137,17 @@ src/main/java/com/navalha/
                    # appointments, waitlist, publicapi, clients, cash
 src/main/resources/db/migration/   # Flyway V1 schema, V2 seed
 ```
+## Desenvolvimento e Inteligência Artificial
+
+Este projeto foi planejado e construído com o auxílio de modelos de Inteligência Artificial, divididos estrategicamente em duas frentes de trabalho:
+
+### Planejamento e Engenharia de Código
+A arquitetura, a lógica do sistema e o planejamento das funcionalidades foram desenvolvidos em colaboração com o Claude 3.5 Sonnet.
+* **Escopo de atuação:** Estruturação de pastas, escrita de código, refatoração e resolução de problemas de lógica de programação.
+
+### Geração de Imagens e Ativos Visuais
+A identidade visual e as ilustrações do projeto foram geradas utilizando o Google Gemini.
+* **Escopo de atuação:** Criação de imagens conceituais, texturas e elementos gráficos que compõem a interface e a ambientação do projeto.
+
+---
+
