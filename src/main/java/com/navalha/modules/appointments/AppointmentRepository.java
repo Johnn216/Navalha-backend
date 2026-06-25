@@ -40,4 +40,22 @@ public interface AppointmentRepository extends JpaRepository<Appointment, String
                             @Param("from") OffsetDateTime from,
                             @Param("to") OffsetDateTime to,
                             Pageable pageable);
+
+    @Query("""
+            SELECT a FROM Appointment a
+            WHERE a.tenantId = :tenantId
+              AND a.unitId = :unitId
+              AND (:barberId IS NULL OR a.barberId = :barberId)
+              AND (:status IS NULL OR a.status = :status)
+              AND a.startsAt >= :from
+              AND a.startsAt < :to
+            ORDER BY a.startsAt ASC
+            """)
+    Page<Appointment> searchWithDate(@Param("tenantId") String tenantId,
+                                     @Param("unitId") String unitId,
+                                     @Param("barberId") String barberId,
+                                     @Param("status") String status,
+                                     @Param("from") OffsetDateTime from,
+                                     @Param("to") OffsetDateTime to,
+                                     Pageable pageable);
 }
